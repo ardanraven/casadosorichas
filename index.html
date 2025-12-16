@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa dos Orixás | Artigos Religiosos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#B71C1C',      /* Vermelho Sangue Profundo */
+                            crimson: '#D32F2F',  /* Vermelho Vivo */
+                            gold: '#FFD700',     /* Dourado para detalhes */
+                            light: '#FFF5F5',    /* Fundo quase branco rosado */
+                            white: '#FFFFFF',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        body: ['"Raleway"', 'sans-serif'],
+                    },
+                    animation: {
+                        'flicker': 'flicker 3s infinite alternate',
+                        'float-candle': 'floatUp 8s ease-in-out infinite',
+                        'float-slow': 'floatGeneral 6s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        flicker: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.8, transform: 'scale(0.95)' },
+                        },
+                        floatUp: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        },
+                        floatGeneral: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos personalizados para as velas */
+        .candle-container {
+            position: relative;
+            width: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(circle at 50% 80%, #FFF 10%, #FFD700 40%, #FF4500 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 10px #FFD700, 0 0 20px #FF4500;
+            animation: flicker 0.5s infinite alternate;
+            margin-bottom: -5px;
+            z-index: 10;
+        }
+
+        .stick {
+            width: 16px;
+            height: 60px;
+            background: linear-gradient(to right, #e0e0e0, #ffffff, #e0e0e0);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .stick::before { /* Cera derretida */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: white;
+            border-radius: 4px 4px 10px 10px;
+        }
+
+        /* Degradê suave no fundo */
+        .hero-gradient {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="font-body text-gray-800 bg-brand-light overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+    <!-- Navbar Transparente -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold text-brand-red flex items-center gap-2 group">
+                <span class="text-3xl group-hover:rotate-12 transition-transform">🕊️</span>
+                Casa dos Orixás
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-gray-600 hover:text-brand-red font-semibold transition uppercase text-sm tracking-wider">Início</a>
+                <a href="#sobre" class="text-gray-600 hover:text-brand-red font-semibold transition uppercase text-sm tracking-wider">A Casa</a>
+                <a href="#produtos" class="text-gray-600 hover:text-brand-red font-semibold transition uppercase text-sm tracking-wider">Coleção</a>
+                <a href="#depoimentos" class="text-gray-600 hover:text-brand-red font-semibold transition uppercase text-sm tracking-wider">Depoimentos</a>
+            </div>
+
+            <a href="https://wa.me/554132327759" target="_blank" class="hidden md:flex bg-gradient-to-r from-brand-red to-brand-crimson text-white px-8 py-3 rounded-full font-bold hover:shadow-lg hover:shadow-red-200 transition transform hover:-translate-y-0.5 items-center gap-2 text-sm">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Fale Conosco
+            </a>
+
+             <!-- Mobile Toggle -->
+             <button class="md:hidden text-brand-red text-2xl" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-red-100 p-6 absolute w-full shadow-2xl z-50">
+            <a href="#inicio" class="block py-3 text-gray-600 font-bold border-b border-gray-100">INÍCIO</a>
+            <a href="#sobre" class="block py-3 text-gray-600 font-bold border-b border-gray-100">A CASA</a>
+            <a href="#produtos" class="block py-3 text-gray-600 font-bold border-b border-gray-100">PRODUTOS</a>
+            <a href="#contato" class="block py-3 text-brand-red font-bold">CONTATO</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section com Velas Flutuantes -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden hero-gradient min-h-screen flex items-center">
+        <!-- Elementos de fundo -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-red-50 to-transparent opacity-50 z-0"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                
+                <!-- Conteúdo Texto -->
+                <div class="lg:w-1/2 mb-16 lg:mb-0 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-brand-red rounded-full text-xs font-bold tracking-widest uppercase mb-6 animate-pulse">
+                        <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                        Aberto hoje até as 19:00
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-display font-bold leading-tight text-gray-900 mb-6 drop-shadow-sm">
+                        Onde sua fé <br>
+                        encontra <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-orange-600">Luz</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 mb-10 leading-relaxed font-serif italic max-w-lg mx-auto lg:mx-0">
+                        "Um santuário de artigos religiosos e tabacaria no coração de Curitiba. Respeito, tradição e acolhimento para todos os caminhos."
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#mapa" class="bg-brand-red text-white px-10 py-4 rounded-lg font-bold shadow-xl shadow-red-200 hover:shadow-2xl transition hover:bg-brand-crimson flex items-center justify-center gap-3 group">
+                            Visitar Loja <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#produtos" class="bg-white text-brand-red border border-brand-red px-10 py-4 rounded-lg font-bold hover:bg-red-50 transition flex items-center justify-center">
+                            Ver Catálogo
+                        </a>
+                    </div>
+
+                    <div class="mt-12 flex gap-8 justify-center lg:justify-start grayscale hover:grayscale-0 transition-all duration-500 opacity-60 hover:opacity-100 cursor-default">
+                        <div class="text-center">
+                            <i class="fa-solid fa-star text-yellow-500 text-xl mb-1"></i>
+                            <p class="text-xs font-bold">4.5 no Google</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-heart text-red-500 text-xl mb-1"></i>
+                            <p class="text-xs font-bold">Liderança Feminina</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-rainbow text-purple-500 text-xl mb-1"></i>
+                            <p class="text-xs font-bold">LGBTQ+ Friendly</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual das Velas Flutuantes (CSS Puro) -->
+                <div class="lg:w-1/2 relative h-[500px] w-full flex items-center justify-center">
+                    
+                    <!-- Círculo decorativo de fundo -->
+                    <div class="absolute w-[450px] h-[450px] border border-red-200 rounded-full animate-spin-slow opacity-30"></div>
+                    <div class="absolute w-[350px] h-[350px] border border-dashed border-red-300 rounded-full animate-spin-slow opacity-30" style="animation-direction: reverse;"></div>
+
+                    <!-- Composição Central -->
+                    <div class="relative z-20 grid grid-cols-3 gap-12 items-end pb-12">
+                        
+                        <!-- Vela 1 (Esquerda) -->
+                        <div class="candle-container animate-float-candle" style="animation-delay: 0s;">
+                            <div class="flame"></div>
+                            <div class="stick h-32"></div>
+                        </div>
+
+                        <!-- Vela 2 (Centro - Maior) -->
+                        <div class="candle-container animate-float-candle" style="animation-delay: 1.5s; transform: scale(1.2);">
+                            <div class="flame"></div>
+                            <div class="stick h-48 bg-gradient-to-b from-white to-red-50"></div>
+                            <!-- Ícone sagrado flutuando atrás -->
+                            <div class="absolute -z-10 bottom-20 text-red-100 text-9xl opacity-50 blur-sm animate-pulse">
+                                <i class="fa-solid fa-hands-praying"></i>
+                            </div>
+                        </div>
+
+                        <!-- Vela 3 (Direita) -->
+                        <div class="candle-container animate-float-candle" style="animation-delay: 0.8s;">
+                            <div class="flame"></div>
+                            <div class="stick h-36"></div>
+                        </div>
+                    </div>
+
+                    <!-- Partículas Flutuantes -->
+                    <div class="absolute w-full h-full pointer-events-none">
+                        <i class="fa-solid fa-leaf text-green-700 text-xl absolute top-10 right-20 animate-float-slow opacity-60"></i>
+                        <i class="fa-solid fa-dove text-white text-2xl absolute bottom-20 left-10 animate-float-slow opacity-80 drop-shadow-md" style="animation-delay: 2s"></i>
+                        <i class="fa-solid fa-clover text-green-600 text-lg absolute top-1/2 left-0 animate-float-slow opacity-50" style="animation-delay: 1s"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre a Casa -->
+    <section id="sobre" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2 relative">
+                    <!-- Moldura decorativa -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brand-red rounded-tl-3xl"></div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-brand-red rounded-br-3xl"></div>
+                    
+                    <div class="bg-brand-light p-10 rounded-xl relative z-10 shadow-lg">
+                        <i class="fa-solid fa-store text-6xl text-brand-red opacity-20 absolute top-5 right-5"></i>
+                        <h3 class="font-display text-2xl font-bold mb-4 text-brand-red">Nossa Essência</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed font-serif">
+                            Na Casa dos Orixás, acreditamos que cada objeto carrega uma energia. Não vendemos apenas produtos; entregamos ferramentas para sua conexão com o sagrado.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fa-solid fa-check text-brand-red"></i> Atendimento livre de preconceitos
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fa-solid fa-check text-brand-red"></i> Produtos selecionados com respeito
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fa-solid fa-check text-brand-red"></i> Ambiente seguro e acolhedor
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <span class="text-brand-red font-bold tracking-widest uppercase text-sm">Desde sempre com você</span>
+                    <h2 class="text-4xl font-display font-bold text-gray-900 mt-2 mb-6">Tradição na Praça Rui Barbosa</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        Localizada no coração de Curitiba, nossa loja é um ponto de encontro de boas energias. Seja você praticante de Umbanda, Candomblé, ou apenas alguém em busca de paz, nossas portas estão abertas.
+                    </p>
+                    <a href="#mapa" class="text-brand-red font-bold hover:underline underline-offset-4 decoration-2">
+                        Venha nos visitar hoje <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Produtos -->
+    <section id="produtos" class="py-24 bg-brand-light relative">
+        <!-- Decoration BG -->
+        <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-white to-transparent"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <i class="fa-solid fa-fan text-brand-red text-3xl mb-4 animate-spin-slow"></i>
+                <h2 class="text-4xl font-display font-bold text-gray-900 mb-4">Artigos Sagrados</h2>
+                <p class="text-gray-500 font-serif">Tudo o que você precisa para rituais, oferendas e proteção.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-brand-red/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-brand-light rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-red-100"></div>
+                    <div class="h-16 w-16 bg-red-50 rounded-full flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-500">
+                        <i class="fa-solid fa-drum"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 group-hover:text-brand-red transition">Instrumentos</h3>
+                    <p class="text-sm text-gray-500 mb-4">Atabaques profissionais, agogôs, xequerês e muito mais.</p>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider group-hover:underline">Ver Detalhes</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-brand-red/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-brand-light rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-red-100"></div>
+                    <div class="h-16 w-16 bg-red-50 rounded-full flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-500">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 group-hover:text-brand-red transition">Velas & Defumação</h3>
+                    <p class="text-sm text-gray-500 mb-4">Velas de 7 dias, palito, coloridas e incensos naturais.</p>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider group-hover:underline">Ver Detalhes</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-brand-red/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-brand-light rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-red-100"></div>
+                    <div class="h-16 w-16 bg-red-50 rounded-full flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-500">
+                        <i class="fa-solid fa-smoking"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 group-hover:text-brand-red transition">Tabacaria</h3>
+                    <p class="text-sm text-gray-500 mb-4">Charutos, cigarrilhas e fumos para trabalhos espirituais.</p>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider group-hover:underline">Ver Detalhes</span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-transparent hover:border-brand-red/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-brand-light rounded-bl-full -mr-10 -mt-10 transition-all group-hover:bg-red-100"></div>
+                    <div class="h-16 w-16 bg-red-50 rounded-full flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors duration-500">
+                        <i class="fa-solid fa-vest"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 group-hover:text-brand-red transition">Paramentos</h3>
+                    <p class="text-sm text-gray-500 mb-4">Roupas brancas, saias, fios de conta e imagens.</p>
+                    <span class="text-xs font-bold text-brand-red uppercase tracking-wider group-hover:underline">Ver Detalhes</span>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/554132327759" class="inline-flex items-center gap-3 px-8 py-3 border-2 border-brand-red text-brand-red font-bold rounded-full hover:bg-brand-red hover:text-white transition duration-300">
+                    <i class="fa-brands fa-whatsapp"></i> Consultar Disponibilidade
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos com Design Elevado -->
+    <section id="depoimentos" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-display font-bold text-center mb-16 text-gray-900">Histórias de quem confia</h2>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                
+                <!-- Review 1 -->
+                <div class="w-full md:w-[350px] bg-white p-8 rounded-t-2xl rounded-br-2xl border-l-4 border-brand-red shadow-lg transform hover:-translate-y-2 transition duration-300">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 text-sm font-serif">"Loja maravilhosa! Não moro na cidade, mas o pessoal fez de tudo para entregar. O Uber foi grosseiro, mas a loja foi impecável no suporte e carinho."</p>
+                    <div class="border-t border-gray-100 pt-4 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center text-brand-red font-bold text-xs">GC</div>
+                        <div>
+                            <p class="font-bold text-sm">Gaby Cardoso</p>
+                            <p class="text-xs text-gray-400">Via Google Reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="w-full md:w-[350px] bg-brand-red text-white p-8 rounded-2xl shadow-xl transform scale-105 z-10">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-white/90 italic mb-6 text-sm font-serif">"Excelente variedade de produtos, atendimento rápido e prático, com bons preços. Adoro os meninos que trabalham lá, muito atenciosos!"</p>
+                    <div class="border-t border-white/20 pt-4 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-xs">JS</div>
+                        <div>
+                            <p class="font-bold text-sm">Jhonatan Souza</p>
+                            <p class="text-xs text-white/60">Cliente Fiel</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="w-full md:w-[350px] bg-white p-8 rounded-t-2xl rounded-bl-2xl border-r-4 border-brand-red shadow-lg transform hover:-translate-y-2 transition duration-300">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 text-sm font-serif">"Sempre compro na loja. Precisa melhorar um pouco no atendimento ao cliente às vezes, mas a variedade compensa muito."</p>
+                    <div class="border-t border-gray-100 pt-4 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-light rounded-full flex items-center justify-center text-brand-red font-bold text-xs">CL</div>
+                        <div>
+                            <p class="font-bold text-sm">Cliente Local</p>
+                            <p class="text-xs text-gray-400">Via Google Reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa e Localização -->
+    <section id="mapa" class="relative py-20 bg-stone-900 text-white overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row gap-12 relative z-10">
+            <div class="md:w-1/3 space-y-8">
+                <div>
+                    <h3 class="text-2xl font-display font-bold mb-2 text-brand-red">Visite-nos</h3>
+                    <p class="text-stone-400">R. Des. Westphalen, 269 - Centro<br>Curitiba - PR, 80010-110</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-display font-bold mb-2 text-brand-red">Horário</h3>
+                    <p class="text-stone-400">Segunda a Sexta: 09:00 - 19:00<br>Sábado: 09:00 - 16:00</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-display font-bold mb-2 text-brand-red">Contato</h3>
+                    <p class="text-stone-400">(41) 3232-7759</p>
+                    <a href="mailto:contato@casadosorixas.com.br" class="text-stone-500 hover:text-white transition">Enviar e-mail</a>
+                </div>
+            </div>
+            
+            <div class="md:w-2/3 h-[400px] rounded-2xl overflow-hidden border border-stone-700 shadow-2xl relative group">
+                <!-- Overlay "Ver no Mapa" -->
+                <a href="https://maps.google.com/?q=Casa+dos+Orixás+Curitiba" target="_blank" class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500 z-20">
+                    <span class="bg-brand-red text-white px-6 py-2 rounded-full font-bold">Abrir no Google Maps</span>
+                </a>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.868777498754!2d-49.27488092374395!3d-25.43263007756184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce473177695d5%3A0xc3d29a0715783321!2sR.%20Des.%20Westphalen%2C%20269%20-%20Centro%2C%20Curitiba%20-%20PR%2C%2080010-110!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; filter: grayscale(100%) invert(90%) contrast(85%);" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-10 border-t border-stone-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-2xl font-display font-bold text-white flex items-center justify-center md:justify-start gap-2">
+                    <i class="fa-solid fa-seedling text-brand-red"></i> Casa dos Orixás
+                </span>
+                <p class="text-stone-500 text-sm mt-2">Respeito e Tradição desde sempre.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-red transition text-white">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-red transition text-white">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-red transition text-white">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-10 text-stone-600 text-xs">
+            <p>&copy; 2024 Casa dos Orixás. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
